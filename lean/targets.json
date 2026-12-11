@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-182732-F427-RowenMonsterTypeAxialAnisotropy",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $F$ be any field of characteristic different from two and let $\\alpha,\\beta\\in F$ be such that $0,1,\\alpha,\\beta$ are pairwise distinct. Let $A$ be a faithful commutative $F$-algebra, possibly nonassociative, admitting a countable generating set of Monster-type axes for these parameters.\n\nMust there exist a countable generating set $X$ of Monster-type axes of $A$ for the same parameters such that every $a\\in X$ is $\\perp_X$-anisotropic, where $\\perp_X$ is the least orthogonality relation generated from $X$?",
+          "title": "Anisotropic generating axes in Monster-type axial algebras",
+          "value": "Determine whether every Monster-type axial algebra permits a choice of generating axes that are all anisotropic for the least orthogonality relation defined by that choice."
+        },
+        "zh": {
+          "statement": "设 $F$ 为任意特征不等于二的域，取 $\\alpha,\\beta\\in F$ 使 $0,1,\\alpha,\\beta$ 两两不同。设 $A$ 为忠实的交换 $F$-代数，乘法可以不满足结合律，并且 $A$ 有一个由这些参数下的 Monster 型轴组成的可数生成集。\n\n是否必定存在由同一参数下的 Monster 型轴组成的可数生成集 $X$，使得每个 $a\\in X$ 都是 $\\perp_X$-各向异性的？这里 $\\perp_X$ 是由 $X$ 生成的最小正交关系。",
+          "title": "Monster 型轴代数的各向异性生成轴集",
+          "value": "判定每个 Monster 型轴代数是否都能选取一组生成轴，使每根生成轴关于由该组轴定义的最小正交关系均为各向异性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Louis Halle Rowen"
+        ],
+        "locator": "Section Five, Question Five point One, item Two, second sentence, printed page Thirteen",
+        "path": "README.md",
+        "prior_credit": "Louis Halle Rowen posed the Monster-type subquestion and defined the least orthogonality relation used to state anisotropy.",
+        "revision": "41237e8c03aaa8e97cbbfaf37e466c223d19d809",
+        "sha256": "51515376d8e41fec5e516fb8ef4c4368d69e9c5243b78a9cbd20e471458fd8e5"
+      },
+      "state": "preparing",
+      "target_digest": "5a122d343cf2a82e381f60d36a94efd78f296767fdcf17f2290d5e98c5de1034"
+    }
+  }
 }
