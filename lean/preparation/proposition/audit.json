@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Over a field the characteristic condition makes two invertible, and unequal spectral values make their differences invertible. Zero and one are distinct by the field axioms.",
+      "clause": "field-and-algebra",
+      "conclusion": "The same field, product, carrier, and parameters are used in both the generating hypothesis and the conclusion.",
+      "definitions": "The linear map from the carrier to its linear endomorphisms encodes left multiplication and is linear in each argument when evaluated.",
+      "dependencies": "The field convention begins in Section Four. The scalar and algebra conditions come from the opening of Section Two.",
+      "hypotheses": "The base field has characteristic different from two, scalar action is faithful, the product is commutative, and the four prescribed scalars are pairwise distinct.",
+      "nonvacuity": "The rationals admit distinct spectral parameters two and three. The one-dimensional algebra over the rationals with its usual multiplication satisfies the ambient requirements.",
+      "quantifiers": "The ambient quantifiers fix a field, a carrier with module structure, two field parameters, and a bilinear product before the generating sets are chosen.",
+      "scope_and_credit": "Rowen poses the question for axial algebras in this setting. The formal product allows nonassociative multiplication as in his definitions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An eigenspace may be zero. The one-eigenspace contains the nonzero axis itself by idempotence and may have dimension greater than one.",
+      "clause": "axes-and-spectrum",
+      "conclusion": "The operator polynomial vanishes on the whole carrier, and the module eigenspace is used in both fusion and orthogonality.",
+      "definitions": "The four listed scalars delimit the spectrum. An eigenspace is the submodule of left eigenvectors at its scalar, and the product of four shifted left maps is the separating polynomial.",
+      "dependencies": "Definitions and notation Two point One give these conventions, and Proposition Two point Seven gives the spectral decomposition for the separating polynomial.",
+      "hypotheses": "An axis is a nonzero idempotent. Each spectral factor is formed using the identity endomorphism and its listed scalar.",
+      "nonvacuity": "The unit in the one-dimensional rational algebra is a nonzero idempotent with identity left map. In that example the factor for the scalar one vanishes.",
+      "quantifiers": "The left map and eigenspace are defined for any candidate vector and scalar. The axis requirements are applied to every element of each generating set.",
+      "scope_and_credit": "The paper defines primitivity separately. This clause uses the full eigenspaces throughout and follows Rowen’s general axis definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero and one cross-entry forces the zero product. A vanishing input eigenspace satisfies its fusion conditions because the bilinear map sends zero to zero.",
+      "clause": "monster-fusion",
+      "conclusion": "The first nontrivial spectral value squares into the sum of the zero and one spaces. The second squares into their sum with the first space. Their cross-product lies in the second space.",
+      "definitions": "The output set in a fusion cell denotes the sum of its eigenspaces. The Lean supremum gives this sum, and the empty cell gives the zero submodule.",
+      "dependencies": "Remark Two point Three, Example Two point Four item Four, and Definition Two point Nine give the basic rules and the filtration with alpha preceding beta.",
+      "hypotheses": "The product is commutative, so the ten unordered entries account for all sixteen entries in the displayed table.",
+      "nonvacuity": "The one-dimensional rational unit example satisfies the one-one cell, and every other product cell has at least one zero input space.",
+      "quantifiers": "For each candidate axis and each unordered pair of the four spectral values, every product of vectors from the indicated eigenspaces must lie in the specified output submodule.",
+      "scope_and_credit": "The clause selects Monster-type axes in both generating sets and preserves the fusion restriction of the question in Section Five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Finite generating sets are countable. Faithful scalar action over a field excludes the zero carrier, and the zero submodule then excludes an empty generating set.",
+      "clause": "generation",
+      "conclusion": "Any linear submodule containing the axes and all its internal products is the entire ambient module, expressing generation without assuming the axes linearly span by themselves.",
+      "definitions": "The generating set is at most countable and generates as an algebra by linear combinations and products. The test that every closed containing submodule is the whole module expresses this property.",
+      "dependencies": "Definitions and notation Two point One item Five and Remark Two point Two give countability and describe generation by products and linear combinations.",
+      "hypotheses": "Every element in each generating set satisfies the Monster-type axis predicate with the same field and spectral parameters.",
+      "nonvacuity": "The singleton containing the unit generates the one-dimensional rational algebra as an algebra and supplies a countable generating set.",
+      "quantifiers": "The premise and the conclusion each quantify over a set of axes. Generation tests every linear submodule containing that set and closed under the bilinear product.",
+      "scope_and_credit": "The closure test fixes the scope of the paper’s axial algebra convention and applies to the given and alternative generating sets.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The total relation is always an admissible relation. Intersections preserve these seed and closure conditions, so the least relation is itself admissible.",
+      "clause": "least-orthogonality",
+      "conclusion": "The universal condition forms the intersection of all admissible relations and hence selects the least relation by inclusion.",
+      "definitions": "A pair belongs to the least orthogonality relation exactly when every predicate satisfying the four admissibility conditions contains the pair.",
+      "dependencies": "The discussion preceding Definition Three point Six explicitly gives the intersection description and Definition Three point Six gives an iterative construction.",
+      "hypotheses": "Admissibility uses seed orthogonality, symmetry, finite linear closure and multiplication transfer for the chosen set.",
+      "nonvacuity": "The family of admissible relations contains the total relation on the carrier. The intersection can be proper, as the ordinary zero-product relation for the rational unit example shows.",
+      "quantifiers": "For each chosen generating set and each pair of vectors, the Lean relation quantifies universally over all binary predicates on the ambient carrier.",
+      "scope_and_credit": "This is Rowen’s canonical relation for the selected axes, with each change of generating set determining its own relation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Even when one eigenspace vanishes, its zero vector is included in the seed condition. The same spectral value in both positions does not give a seed.",
+      "clause": "orthogonality-seeds",
+      "conclusion": "Every admissible predicate relates those two vectors, so their pair also belongs to the intersection used for canonical orthogonality.",
+      "definitions": "The Lean guards restrict both scalars to the four named spectral values, and membership in the corresponding module eigenspaces fixes the two input vectors.",
+      "dependencies": "Definition Three point Four item One is the source of the seed condition and of the quantifier over both eigenspaces.",
+      "hypotheses": "The distinctness guard applies to the scalars, while the vectors need only belong to the indicated eigenspaces.",
+      "nonvacuity": "At an axis the nonzero axis itself belongs to its one-eigenspace, so the seeding condition includes it against the zero vector in all other listed eigenspaces.",
+      "quantifiers": "For every axis in the selected set and each pair of distinct spectral scalars, the seed condition quantifies over every vector in each of the two eigenspaces.",
+      "scope_and_credit": "These seeds are indexed by the particular generating set, as required by Rowen’s definition of the least relation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty sum gives zero. With any generating axis, the seeds pair zero with every spectral component and finite sums give the same zero pairing for an arbitrary vector.",
+      "clause": "orthogonality-linearity",
+      "conclusion": "The finite sum is related to the fixed vector. Symmetry also gives closure in the second variable and permits the convention in Definition Three point Six.",
+      "definitions": "The equivalence expresses symmetry, while a family indexed by a finite type with scalar coefficients represents an arbitrary finite linear combination.",
+      "dependencies": "Definition Three point Four items Two and Three supply symmetry and linear closure. The separating polynomial gives the component decomposition used for the empty case.",
+      "hypotheses": "Each first vector in the family is already related to the fixed second vector before the linear closure rule applies.",
+      "nonvacuity": "The closure applies beyond individual eigenvectors by adding vectors and scaling them over the fixed field. The total relation satisfies both conditions.",
+      "quantifiers": "Symmetry is required for all pairs. For every fixed second vector and every finite family of first vectors, the same relation must hold for their linear combination.",
+      "scope_and_credit": "The clause preserves Rowen’s symmetry and finite closure on the carrier of the same axial algebra.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The relation is closed under transfer for every element of the algebra, including zero and elements outside the selected generating set.",
+      "clause": "orthogonality-transfer",
+      "conclusion": "The conclusion relates the product of the middle and first vectors to the last vector. Symmetry gives the transfer presentation used in the iterative definition.",
+      "definitions": "The left multiplication map at the middle vector is evaluated on the right argument before transfer and on the left argument after transfer.",
+      "dependencies": "Definition Three point Four item Four gives the displayed direction, and symmetry reconciles the corresponding construction in Definition Three point Six.",
+      "hypotheses": "The hypothesis is orthogonality of the first vector to the product of the middle and last vectors.",
+      "nonvacuity": "The condition acts on arbitrary products of vectors. It is compatible with the total admissible relation and with the zero-product relation on a one-dimensional associative algebra.",
+      "quantifiers": "The multiplication transfer rule applies to all three vectors of the ambient carrier and every admissible relation.",
+      "scope_and_credit": "Rowen’s multiplicative closure acts on the relation without imposing associativity of the underlying algebra.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Idempotence puts the nonzero axis in its one-eigenspace. In the primitive case that space is its line, and linearity gives the familiar self-pairing criterion.",
+      "clause": "axis-anisotropy",
+      "conclusion": "The Lean expression negates the universal pairing condition. Over the field, the usual classical interpretation is the existence of the stated witness.",
+      "definitions": "Anisotropy means there is a vector of the full one-eigenspace to which the axis is not orthogonal. This is the classical negation of Rowen’s isotropy predicate.",
+      "dependencies": "Definitions Three point Nine and Three point Twelve define isotropy and anisotropy, with the primitive case explained immediately after Definition Three point Nine.",
+      "hypotheses": "The axis is in the selected generating set used by the least relation. Primitivity is a special case of the definition and is unnecessary for the predicate.",
+      "nonvacuity": "For the rational unit, the admissible zero-product relation excludes the pair of the unit with itself, so that pair is absent from the least relation.",
+      "quantifiers": "The final condition applies to each selected axis and negates orthogonality to every vector in that axis’s one-eigenspace.",
+      "scope_and_credit": "The clause preserves the full-space notion used in Rowen’s Monster-type subquestion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The supplied generating set may itself serve when it meets the condition, and the conclusion also permits a different generating set for the same parameters.",
+      "clause": "existence-of-generating-set",
+      "conclusion": "The positive proposition asks for a suitable generating set in the same algebra. The witness may depend on the algebra and its parameters.",
+      "definitions": "Both quantifiers use the same generating-set predicate, and the least relation in the conclusion depends on the particular witness chosen there.",
+      "dependencies": "Section Five Question Five point One item Two supplies the existence question, with Definition Three point Twelve specifying the property of the chosen set.",
+      "hypotheses": "The existence of a Monster-type generating set is assumed for the fixed algebra and parameters. The introductory Frobenius discussion motivates the question.",
+      "nonvacuity": "The generating hypothesis holds for the rational unit example, so the implication has concrete instances. Failure would require an algebra for which every eligible generating set fails the anisotropy test.",
+      "quantifiers": "For each algebra and ordered parameter pair with some generating set of the prescribed Monster type, there must exist a countable generating set whose every axis is anisotropic.",
+      "scope_and_credit": "The second sentence is Rowen’s independently stated Monster-type question. The third item asks for total orthogonality on a nonzero axial example and has its own scope.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "54404ef9441f040aea341ec3f0395273c2f89b34ee323e1502b836fb4d3bc74b",
+  "repository": "lean4human/L4H-20261211-182732-F427-RowenMonsterTypeAxialAnisotropy",
+  "reviewer_operation": "site-review-HLP6J76BegSybcoFB6zyJ51GIZadGcp1y3qibdsFLgQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Rowen supplies the specific Monster-type question in Section Five, Question Five point One, item Two, second sentence. The two quantifier layers preserve the given axial presentation and the choice of a suitable generating set for the same algebra and parameters. The review follows the domain convention in Section Four and the definitions in Sections Two and Three, including the spectral polynomial, every fusion entry, generation, all four rules for the least relation, and the use of the full one-eigenspace. The Frobenius discussion motivates the question. Item Three and the result for the quotient by the canonical radical concern other propositions.",
+  "source_digest": "51515376d8e41fec5e516fb8ef4c4368d69e9c5243b78a9cbd20e471458fd8e5",
+  "target_id": "proposition"
+}

@@ -1,0 +1,129 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $F$ be any field of characteristic different from two and let $\\alpha,\\beta\\in F$ be such that $0,1,\\alpha,\\beta$ are pairwise distinct. Let $A$ be a faithful commutative $F$-algebra, possibly nonassociative, admitting a countable generating set of Monster-type axes for these parameters.",
+      "id": "field-and-algebra",
+      "lean_fragment": "∀ (F : Type _) [Field F] (A : Type _) [AddCommGroup A] [Module F A]\n    [FaithfulSMul F A] (α β : F) (L : A →ₗ[F] Module.End F A),\n    (2 : F) ≠ 0 →\n    (α ≠ 0 ∧ α ≠ 1 ∧ β ≠ 0 ∧ β ≠ 1 ∧ α ≠ β) →\n    (∀ u v, L u v = L v u) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Put $S=\\{0,1,\\alpha,\\beta\\}$. For $a\\in A$, write $L_a(v)=av$ and $A_\\lambda(a)=\\{v\\in A:L_a(v)=\\lambda v\\}$. A Monster-type axis is a nonzero idempotent $a$ with $\\prod_{\\lambda\\in S}(L_a-\\lambda\\operatorname{id}_A)=0$ and the fusion rules\n$A_\\mu(a)A_\\nu(a)\\subseteq\\sum_{\\lambda\\in\\mu\\star\\nu}A_\\lambda(a)$ for all $\\mu,\\nu\\in S$, using the table below. An empty table entry represents the zero subspace. Eigenspaces are allowed to vanish.",
+      "id": "axes-and-spectrum",
+      "lean_fragment": "let inSpectrum : F → Prop := fun r => r = 0 ∨ r = 1 ∨ r = α ∨ r = β\n    let eigenspace : A → F → Submodule F A := fun a r => Module.End.eigenspace (L a) r\n    let fuses : A → F → F → Submodule F A → Prop :=\n      fun a r s output =>\n        ∀ u ∈ eigenspace a r, ∀ v ∈ eigenspace a s, L u v ∈ output\n    let isMonsterAxis : A → Prop := fun a =>\n      a ≠ 0 ∧ L a a = a ∧\n      (L a - (0 : F) • 1) * (L a - (1 : F) • 1) *\n        (L a - α • 1) * (L a - β • 1) = 0 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$A_\\mu(a)A_\\nu(a)\\subseteq\\sum_{\\lambda\\in\\mu\\star\\nu}A_\\lambda(a)$ for all $\\mu,\\nu\\in S$, using the table below. An empty table entry represents the zero subspace. Eigenspaces are allowed to vanish.\n\n$$\n\\begin{array}{c|cccc}\n\\star & 0 & 1 & \\alpha & \\beta\\\\ \\hline\n0 & \\{0\\} & \\varnothing & \\{\\alpha\\} & \\{\\beta\\}\\\\\n1 & \\varnothing & \\{1\\} & \\{\\alpha\\} & \\{\\beta\\}\\\\\n\\alpha & \\{\\alpha\\} & \\{\\alpha\\} & \\{0,1\\} & \\{\\beta\\}\\\\\n\\beta & \\{\\beta\\} & \\{\\beta\\} & \\{\\beta\\} & \\{0,1,\\alpha\\}\n\\end{array}\n$$",
+      "id": "monster-fusion",
+      "lean_fragment": "fuses a 0 0 (eigenspace a 0) ∧\n      fuses a 0 1 ⊥ ∧\n      fuses a 0 α (eigenspace a α) ∧\n      fuses a 0 β (eigenspace a β) ∧\n      fuses a 1 1 (eigenspace a 1) ∧\n      fuses a 1 α (eigenspace a α) ∧\n      fuses a 1 β (eigenspace a β) ∧\n      fuses a α α (eigenspace a 0 ⊔ eigenspace a 1) ∧\n      fuses a α β (eigenspace a β) ∧\n      fuses a β β (eigenspace a 0 ⊔ eigenspace a 1 ⊔ eigenspace a α)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A generating set spans $A$ under linear combinations and multiplication. For such a set $X$, the relation $\\perp_X$ is the intersection of all relations $R$ on $A$ with the following properties.",
+      "id": "generation",
+      "lean_fragment": "let monsterGenerators : Set A → Prop := fun X =>\n      X.Countable ∧ (∀ a ∈ X, isMonsterAxis a) ∧\n      (∀ U : Submodule F A, X ⊆ (U : Set A) →\n        (∀ u ∈ U, ∀ v ∈ U, L u v ∈ U) → U = ⊤)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A generating set spans $A$ under linear combinations and multiplication. For such a set $X$, the relation $\\perp_X$ is the intersection of all relations $R$ on $A$ with the following properties.",
+      "id": "least-orthogonality",
+      "lean_fragment": "let orthogonal : Set A → A → A → Prop := fun X u v =>\n      ∀ R : A → A → Prop, admissible X R → R u v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- For every $a\\in X$ and every distinct $\\mu,\\nu\\in S$, one has $R(u,v)$ whenever $u\\in A_\\mu(a)$ and $v\\in A_\\nu(a)$.",
+      "id": "orthogonality-seeds",
+      "lean_fragment": "let admissible : Set A → (A → A → Prop) → Prop := fun X R =>\n      (∀ a ∈ X, ∀ r : F, inSpectrum r → ∀ s : F, inSpectrum s → r ≠ s →\n        ∀ u ∈ eigenspace a r, ∀ v ∈ eigenspace a s, R u v) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- The relation $R$ is symmetric.\n- For each $w\\in A$, the relation is closed under finite linear combinations in its first argument with $w$ fixed in its second argument.",
+      "id": "orthogonality-linearity",
+      "lean_fragment": "(∀ u v, R u v ↔ R v u) ∧\n      (∀ (n : ℕ) (v : Fin n → A) (c : Fin n → F) (w : A),\n        (∀ i, R (v i) w) → R ((Finset.univ : Finset (Fin n)).sum (fun i => c i • v i)) w) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- For all $u,y,v\\in A$, $R(u,yv)$ implies $R(yu,v)$.",
+      "id": "orthogonality-transfer",
+      "lean_fragment": "(∀ u y v, R u (L y v) → R (L y u) v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An axis $a\\in X$ is $\\perp_X$-anisotropic if some $v\\in A_1(a)$ satisfies $a\\not\\perp_X v$. This uses the full one-eigenspace, which is the line spanned by $a$ when the axis is primitive.",
+      "id": "axis-anisotropy",
+      "lean_fragment": "∃ X : Set A, monsterGenerators X ∧\n        ∀ a ∈ X, ¬ (∀ v ∈ eigenspace a 1, orthogonal X a v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must there exist a countable generating set $X$ of Monster-type axes of $A$ for the same parameters such that every $a\\in X$ is $\\perp_X$-anisotropic, where $\\perp_X$ is the least orthogonality relation generated from $X$?",
+      "id": "existence-of-generating-set",
+      "lean_fragment": "(∃ X₀ : Set A, monsterGenerators X₀) →\n      ∃ X : Set A, monsterGenerators X ∧\n        ∀ a ∈ X, ¬ (∀ v ∈ eigenspace a 1, orthogonal X a v)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-41237e8c03aaa8e97cbbfaf37e466c223d19d809",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement makes the commutative algebra, both countable generating sets, and the full one-eigenspace of each selected axis explicit.",
+      "credit": "Louis Halle Rowen posed the Monster-type generating-set subquestion and defined the least orthogonality relation and the anisotropy of an axis in The Axial Radical.",
+      "motivation": "Rowen uses the least orthogonality relation of a generating set to study axial algebras even when a Frobenius form is unavailable. His Monster-type subquestion asks whether the generating axes can always be chosen so that each is anisotropic for that relation.",
+      "statement": "Let $F$ be any field of characteristic different from two and let $\\alpha,\\beta\\in F$ be such that $0,1,\\alpha,\\beta$ are pairwise distinct. Let $A$ be a faithful commutative $F$-algebra, possibly nonassociative, admitting a countable generating set of Monster-type axes for these parameters.\n\nMust there exist a countable generating set $X$ of Monster-type axes of $A$ for the same parameters such that every $a\\in X$ is $\\perp_X$-anisotropic, where $\\perp_X$ is the least orthogonality relation generated from $X$?",
+      "title": "Anisotropic generating axes in Monster-type axial algebras"
+    },
+    "zh": {
+      "contribution": "形式化明确给出交换代数的双线性乘法、已知与待选生成轴集的可数性，以及判定各向异性所用的完整特征值一的特征子空间。",
+      "credit": "Louis Halle Rowen 在《The Axial Radical》中提出这个 Monster 型生成轴集子问，并给出了最小正交关系与轴的各向异性所用的定义。",
+      "motivation": "Rowen 用由生成轴集决定的最小正交关系研究轴代数，即使没有可用的 Frobenius 形式也能定义这个关系。此子问探讨能否为每个 Monster 型轴代数选取一组生成轴，使其中每根轴关于该关系均为各向异性。",
+      "statement": "设 $F$ 为任意特征不等于二的域，取 $\\alpha,\\beta\\in F$ 使 $0,1,\\alpha,\\beta$ 两两不同。设 $A$ 为忠实的交换 $F$-代数，乘法可以不满足结合律，并且 $A$ 有一个由这些参数下的 Monster 型轴组成的可数生成集。\n\n是否必定存在由同一参数下的 Monster 型轴组成的可数生成集 $X$，使得每个 $a\\in X$ 都是 $\\perp_X$-各向异性的？这里 $\\perp_X$ 是由 $X$ 生成的最小正交关系。",
+      "title": "Monster 型轴代数的各向异性生成轴集"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-182732-F427-RowenMonsterTypeAxialAnisotropy",
+  "review_scope": {
+    "boundary_cases": "Finite generating sets are included, and the one-eigenspace of a nonprimitive axis remains the full space. Distinctness of the spectral scalars entails invertibility of each difference over the field.",
+    "correspondence": {
+      "conclusion": "For the same algebra and parameters there exists a countable generating set of Monster-type axes for which each selected axis has an element of its one-eigenspace outside its orthogonality relation.",
+      "correspondence": "The linear map to endomorphisms supplies the product, multiplication-closed submodules express algebraic generation, and universal membership in admissible relations represents their intersection.",
+      "definitions": "The review covers the axis polynomial, spectral eigenspaces, Monster fusion table, algebraic generation, the least relation with its four closure conditions, and anisotropy.",
+      "hypotheses": "The ambient algebra is a faithful commutative algebra over a field of characteristic different from two with distinct spectral values and an existing countable Monster-type generating set.",
+      "reviewer": "site-review-HLP6J76BegSybcoFB6zyJ51GIZadGcp1y3qibdsFLgQ",
+      "scope": "This review covers Rowen’s specific Monster-type subquestion. The opening sentence supplies motivation and the next numbered item asks a different existence question.",
+      "source_statement": "The second sentence of Section Five, Question Five point One, item Two asks whether Monster-type axial algebras are anisotropic for a suitable generating set."
+    },
+    "dependencies": "The statement imports Mathlib and uses the paper’s definitions of Monster type, the least orthogonality relation and anisotropy. The question remains a proposition to prove or disprove.",
+    "domains": "This uses the field convention from Section Four and permits infinite-dimensional algebras with a countable generating set, as well as vanishing eigenspaces.",
+    "nonvacuity": "Over the rationals the usual one-dimensional algebra has a singleton generating set consisting of its unit. The unused spectral spaces vanish and the zero-product relation is admissible.",
+    "preparer": "site-publication-41237e8c03aaa8e97cbbfaf37e466c223d19d809",
+    "reviewer": "site-review-HLP6J76BegSybcoFB6zyJ51GIZadGcp1y3qibdsFLgQ",
+    "source_sha256": "51515376d8e41fec5e516fb8ef4c4368d69e9c5243b78a9cbd20e471458fd8e5",
+    "target_digest": "5a122d343cf2a82e381f60d36a94efd78f296767fdcf17f2290d5e98c5de1034"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Louis Halle Rowen"
+    ],
+    "locator": "Section Five, Question Five point One, item Two, second sentence, printed page Thirteen",
+    "path": "README.md",
+    "prior_credit": "Louis Halle Rowen posed the Monster-type subquestion and defined the least orthogonality relation used to state anisotropy.",
+    "revision": "41237e8c03aaa8e97cbbfaf37e466c223d19d809",
+    "sha256": "51515376d8e41fec5e516fb8ef4c4368d69e9c5243b78a9cbd20e471458fd8e5"
+  },
+  "source_digest": "51515376d8e41fec5e516fb8ef4c4368d69e9c5243b78a9cbd20e471458fd8e5",
+  "sources": {
+    "README.md": {
+      "sha256": "51515376d8e41fec5e516fb8ef4c4368d69e9c5243b78a9cbd20e471458fd8e5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (F : Type _) [Field F] (A : Type _) [AddCommGroup A] [Module F A]\n    [FaithfulSMul F A] (α β : F) (L : A →ₗ[F] Module.End F A),\n    (2 : F) ≠ 0 →\n    (α ≠ 0 ∧ α ≠ 1 ∧ β ≠ 0 ∧ β ≠ 1 ∧ α ≠ β) →\n    (∀ u v, L u v = L v u) →\n    let inSpectrum : F → Prop := fun r => r = 0 ∨ r = 1 ∨ r = α ∨ r = β\n    let eigenspace : A → F → Submodule F A := fun a r => Module.End.eigenspace (L a) r\n    let fuses : A → F → F → Submodule F A → Prop :=\n      fun a r s output =>\n        ∀ u ∈ eigenspace a r, ∀ v ∈ eigenspace a s, L u v ∈ output\n    let isMonsterAxis : A → Prop := fun a =>\n      a ≠ 0 ∧ L a a = a ∧\n      (L a - (0 : F) • 1) * (L a - (1 : F) • 1) *\n        (L a - α • 1) * (L a - β • 1) = 0 ∧\n      fuses a 0 0 (eigenspace a 0) ∧\n      fuses a 0 1 ⊥ ∧\n      fuses a 0 α (eigenspace a α) ∧\n      fuses a 0 β (eigenspace a β) ∧\n      fuses a 1 1 (eigenspace a 1) ∧\n      fuses a 1 α (eigenspace a α) ∧\n      fuses a 1 β (eigenspace a β) ∧\n      fuses a α α (eigenspace a 0 ⊔ eigenspace a 1) ∧\n      fuses a α β (eigenspace a β) ∧\n      fuses a β β (eigenspace a 0 ⊔ eigenspace a 1 ⊔ eigenspace a α)\n    let monsterGenerators : Set A → Prop := fun X =>\n      X.Countable ∧ (∀ a ∈ X, isMonsterAxis a) ∧\n      (∀ U : Submodule F A, X ⊆ (U : Set A) →\n        (∀ u ∈ U, ∀ v ∈ U, L u v ∈ U) → U = ⊤)\n    let admissible : Set A → (A → A → Prop) → Prop := fun X R =>\n      (∀ a ∈ X, ∀ r : F, inSpectrum r → ∀ s : F, inSpectrum s → r ≠ s →\n        ∀ u ∈ eigenspace a r, ∀ v ∈ eigenspace a s, R u v) ∧\n      (∀ u v, R u v ↔ R v u) ∧\n      (∀ (n : ℕ) (v : Fin n → A) (c : Fin n → F) (w : A),\n        (∀ i, R (v i) w) → R ((Finset.univ : Finset (Fin n)).sum (fun i => c i • v i)) w) ∧\n      (∀ u y v, R u (L y v) → R (L y u) v)\n    let orthogonal : Set A → A → A → Prop := fun X u v =>\n      ∀ R : A → A → Prop, admissible X R → R u v\n    (∃ X₀ : Set A, monsterGenerators X₀) →\n      ∃ X : Set A, monsterGenerators X ∧\n        ∀ a ∈ X, ¬ (∀ v ∈ eigenspace a 1, orthogonal X a v)\n",
+    "state": "preparing",
+    "target_digest": "5a122d343cf2a82e381f60d36a94efd78f296767fdcf17f2290d5e98c5de1034"
+  },
+  "target_id": "proposition"
+}
