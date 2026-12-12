@@ -31,11 +31,11 @@
         "locator": "Section Five, Question Five point One, item Two, second sentence, printed page Thirteen",
         "path": "README.md",
         "prior_credit": "Louis Halle Rowen posed the Monster-type subquestion and defined the least orthogonality relation used to state anisotropy.",
-        "revision": "41237e8c03aaa8e97cbbfaf37e466c223d19d809",
-        "sha256": "51515376d8e41fec5e516fb8ef4c4368d69e9c5243b78a9cbd20e471458fd8e5"
+        "revision": "a25ee87d52468317810ec9cfe45b6d21903cf80b",
+        "sha256": "7133806249b3dfbb42b8d7bd2b06fed5bd1268664555a3ab200ed481a1e3e842"
       },
       "state": "preparing",
-      "target_digest": "5a122d343cf2a82e381f60d36a94efd78f296767fdcf17f2290d5e98c5de1034"
+      "target_digest": "caaa494bc4f0d84b91744790f3845f79c49f061b95314982d9c2e696ab7230a4"
     }
   }
 }
