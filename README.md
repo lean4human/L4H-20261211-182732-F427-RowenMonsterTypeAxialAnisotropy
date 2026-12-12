@@ -34,6 +34,22 @@ A generating set spans $A$ under linear combinations and multiplication. For suc
 
 An axis $a\in X$ is $\perp_X$-anisotropic if some $v\in A_1(a)$ satisfies $a\not\perp_X v$. This uses the full one-eigenspace, which is the line spanned by $a$ when the axis is primitive.
 
+## Source attribution
+
+Authors: Louis Halle Rowen
+
+Location: Section Five, Question Five point One, item Two, second sentence, printed page Thirteen
+
+Louis Halle Rowen posed the Monster-type subquestion and defined the least orthogonality relation used to state anisotropy.
+
+Previous manuscript commit: `41237e8c03aaa8e97cbbfaf37e466c223d19d809`
+
+## 中文题面
+
+设 $F$ 为任意特征不等于二的域，取 $\alpha,\beta\in F$ 使 $0,1,\alpha,\beta$ 两两不同。设 $A$ 为忠实的交换 $F$-代数，乘法可以不满足结合律，并且 $A$ 有一个由这些参数下的 Monster 型轴组成的可数生成集。
+
+是否必定存在由同一参数下的 Monster 型轴组成的可数生成集 $X$，使得每个 $a\in X$ 都是 $\perp_X$-各向异性的？这里 $\perp_X$ 是由 $X$ 生成的最小正交关系。
+
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
 # Lean4Human Proof Workspace

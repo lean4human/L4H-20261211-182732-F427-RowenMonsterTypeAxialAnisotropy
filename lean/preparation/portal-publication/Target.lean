@@ -1,7 +1,9 @@
 import Mathlib
 
+universe uF uA
+
 def wishpool_target_prop : Prop :=
-  ∀ (F : Type _) [Field F] (A : Type _) [AddCommGroup A] [Module F A]
+  ∀ (F : Type uF) [Field F] (A : Type uA) [AddCommGroup A] [Module F A]
     [FaithfulSMul F A] (α β : F) (L : A →ₗ[F] Module.End F A),
     (2 : F) ≠ 0 →
     (α ≠ 0 ∧ α ≠ 1 ∧ β ≠ 0 ∧ β ≠ 1 ∧ α ≠ β) →
